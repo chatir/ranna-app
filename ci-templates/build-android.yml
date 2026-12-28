@@ -18,8 +18,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
-      - name: Install NDK
-        run: sdkmanager "ndk;26.1.10909125"
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0 cmdline-tools;latest ndk;26.1.10909125"
+      - name: Export Android env for Tauri
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/26.1.10909125" >> "$GITHUB_ENV"
+          yes | sdkmanager --licenses >/dev/null || true
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
@@ -28,12 +33,8 @@ jobs:
       - run: npm install
       - name: Init Android project (generated, not committed)
         run: npx tauri android init
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.1.10909125
       - name: Build APK (debug-signed, installable on tablet)
         run: npx tauri android build --apk --debug
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.1.10909125
       - uses: actions/upload-artifact@v4
         with:
           name: ranna-android-apk
