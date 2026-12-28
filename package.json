@@ -1,0 +1,1 @@
+{"description":"RANNA — La Journée Scolaire Automatique (desktop + Android tablet)","devDependencies":{"@tauri-apps/cli":"^2"},"name":"ranna-app","private":true,"scripts":{"android:build":"tauri android build --apk","android:init":"tauri android init","build":"tauri build","dev":"tauri dev","test:web":"node scripts/test-web.mjs"},"version":"0.1.0"}

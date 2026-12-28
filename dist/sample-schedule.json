@@ -1,0 +1,30 @@
+{
+  "app": "RANNA — La Journée Scolaire Automatique",
+  "schemaVersion": 1,
+  "timezone": "Africa/Casablanca",
+  "activeTemplate": "normal",
+  "schoolName": "École exemple",
+  "langMode": "fr",
+  "announceGlobal": true,
+  "volume": 0.8,
+  "anthem": {"enabled": true, "monday": true, "lastDay": true, "occasions": true, "version": "voix"},
+  "calendar": {"configured": true, "workingDays": [1,2,3,4,5],
+    "saturdayProgramme": "weekend", "sundayProgramme": "holiday",
+    "fridayInRamadan": "ramadan", "ramadanStart": "", "ramadanEnd": "",
+    "examsStart": "", "examsEnd": "", "holidays": [], "overrides": {}},
+  "templates": {
+    "normal": [
+      {"time":"08:00","name":"Entrée en classe","sound":"signatureCour","event":"entry"},
+      {"time":"10:15","name":"Début de la récréation","sound":"recreationJardin","event":"breakStart"},
+      {"time":"10:30","name":"Retour en classe","sound":"retourClasse","event":"breakEnd"},
+      {"time":"12:30","name":"Sortie de midi","sound":"ceramique","event":"lunchExit"},
+      {"time":"14:00","name":"Reprise de l'après-midi","sound":"signatureCour","event":"afternoonEntry"},
+      {"time":"17:00","name":"Fin des cours","sound":"ceramique","event":"finalExit"}
+    ],
+    "friday": [
+      {"time":"08:00","name":"Entrée du vendredi","sound":"signatureCour","event":"fridayEntry"},
+      {"time":"12:00","name":"Sortie du vendredi","sound":"ceramique","event":"fridayExit"}
+    ],
+    "ramadan": [], "weekend": [], "exams": [], "event": [], "silence": [], "holiday": []
+  }
+}
