@@ -36,3 +36,5 @@ Tauri de l'OS). Test web sans compilation : `npm run test:web`.
 - L'appareil doit rester allumé (PC/Box/tablette branchée) pour sonner ;
   sur Android, désactiver l'optimisation batterie pour RANNA.
 - iOS non inclus (compte Apple Developer payant requis).
+
+Logo RANNA (cloche dans le R, ondes dorées) : en-tête de l'application et icônes Mac/Windows/Android.
